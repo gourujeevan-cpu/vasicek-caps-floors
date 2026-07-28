@@ -1,0 +1,45 @@
+Libraries loaded. NumPy 2.4.4
+Base case model:
+  kappa = 0.30   (mean reversion speed)
+  theta = 3.00%   (long run mean)
+  sigma = 1.00%   (volatility)
+  r0    = 2.50%   (initial short rate)
+  stationary std of the short rate = 1.291%
+Simulated mean 2.9931% vs theory 3.0000%
+Simulated std  1.2992% vs theory 1.2910%
+Pricing functions ready.
+5Y quarterly cap and floor, notional = 1,000,000
+  ATM (forward swap) rate : 2.7424%
+  chosen strike           : 3.0000%
+  cap value               : 13,008.56
+  floor value             : 24,385.57
+
+Per caplet breakdown (first 8 of 19 ):
+ reset (yrs)  payment (yrs)  caplet value
+        0.25           0.50        107.62
+        0.50           0.75        247.16
+        0.75           1.00        361.82
+        1.00           1.25        455.96
+        1.25           1.50        534.10
+        1.50           1.75        599.52
+        1.75           2.00        654.63
+        2.00           2.25        701.23
+strike 2.00% | cap - floor =    32,788.2994 | payer swap =    32,788.2994 | diff = 2.56e-09
+strike 3.00% | cap - floor =   -11,377.0126 | payer swap =   -11,377.0126 | diff = 8.66e-10
+strike 4.00% | cap - floor =   -55,542.3245 | payer swap =   -55,542.3245 | diff = 4.66e-10
+CAP    closed form    13,008.56 | MC    13,013.19 | se    30.97 | 95% CI [12,952.47, 13,073.90]
+FLOOR  closed form    24,385.57 | MC    24,387.34 | se    35.11 | 95% CI [24,318.52, 24,456.15]
+Loaded 6301 observations. Source: simulated (FRED unavailable)
+Calibration results (true values shown for the validation series):
+        true     OLS     MLE
+kappa  0.600  0.6154  0.6154
+theta  0.030  0.0303  0.0303
+sigma  0.012  0.0121  0.0121
+Sampling study over 500 independent 25 year samples:
+  kappa: true 0.600  mean 0.773  std 0.269
+  theta: true 0.0300  mean 0.0303  std 0.0038
+  sigma: true 0.01200  mean 0.01200  std 0.00011
+Base 5Y cap value: 13,008.56
+Vega  (per 1bp rise in sigma) :       165.31
+Delta (per 1bp rise in r0)    :        77.96
+Sensitivity to +0.01 in kappa :       -85.17
